@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="container">
+        <h1>Welcome to Budget Manager</h1>
+        <h2>Hello, {{ username }}! Track your expenses and manage your budget with ease.</h2>
+        
+        <h3>Your Recent Expenses</h3>
+        
+        {% if expenses.data and expenses.data|length > 0 %}
+            <div class="expenses-grid">
+                {% for expense in expenses.data %}
+                    <div class="expense-card">
+                        <h5 class="card-title">{{ expense.title }}</h5>
+                        <span class="card-category category-{{ expense.category|lower }}">
+                            {{ expense.category }}
+                        </span>
+                        <p class="card-description">{{ expense.description }}</p>
+                        <div class="card-amount">${{ expense.amount }}</div>
+                        <small style="color: #94a3b8; margin-top: 0.5rem; display: block;">{{ expense.date }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>No expenses yet</h3>
+                <p>Start tracking your expenses to see them here!</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock content %}

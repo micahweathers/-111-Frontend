@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="container">
+        <div class="landing-hero">
+            <h1 class="landing-title">Take Control of Your Finances</h1>
+            <p class="landing-subtitle">Track expenses, manage your budget, and achieve your financial goals with Budget Manager</p>
+            
+            <div class="cta-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Get Started</a>
+                <a href="{{ url_for('about') }}" class="btn btn-outline btn-lg">Learn More</a>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h3 class="features-title">Why Choose Budget Manager?</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Track Expenses</h4>
+                    <p>Easily log and categorize all your expenses in one place</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h4>Manage Budget</h4>
+                    <p>Set budgets and monitor your spending habits</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h4>Financial Insights</h4>
+                    <p>Get a clear picture of where your money goes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Secure & Private</h4>
+                    <p>Your financial data is safe and secure</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
